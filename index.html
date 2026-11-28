@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIOM SYSTEMS</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-card: #0e172a;
+      --bg-soft: #13203a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --border: rgba(212, 175, 55, 0.28);
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #111f3d 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(14, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    button:hover {
+      border-color: var(--gold);
+    }
+
+    button.gold {
+      background: linear-gradient(135deg, #e5c158, #b88b1e);
+      color: #070d19;
+      border: none;
+    }
+
+    button.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .card {
+      background: rgba(14, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    p.muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #080f1d;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice.ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .notice.err {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    th {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- Логотип: шестигранник с центральной A и ромбом -->
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-label="AXIOM SYSTEMS">
+          <polygon points="24,3 43,13.5 43,34.5 24,45 5,34.5 5,13.5" stroke="#D4AF37" stroke-width="2.2" fill="#0B1324" />
+          <path d="M24 11L15 33H19.2L21.1 28.2H26.9L28.8 33H33L24 11ZM22.4 24.8L24 20.6L25.6 24.8H22.4Z" fill="#FFFFFF" />
+          <polygon points="24,13 27.5,16.5 24,20 20.5,16.5" fill="#D4AF37" />
+        </svg>
+        <div>
+          <div class="brand-title">AXIOM SYSTEMS</div>
+          <div class="brand-sub">CLOSED MUTUAL AID · D1 CLOUD</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button id="tab-entry" class="active" onclick="showTab('entry')">Вход / Активация</button>
+        <button id="tab-cabinet" onclick="showTab('cabinet')">Кабинет</button>
+        <button id="tab-support" onclick="showTab('support')">Связь с админом</button>
+        <button id="tab-admin" onclick="showTab('admin')">Админ</button>
+      </div>
+    </header>
+
+    <!-- Вкладка 1: Вход по инвайту / активация ($100) -->
+    <section id="view-entry" class="card">
+      <h1>Закрытая система взаимопомощи</h1>
+      <p class="muted">
+        Вход по приглашению · взнос $100 · 5 этажей. 1-й приглашённый даёт допуск, 2-й приглашённый запускает возврат $100 и переход на 2-й этаж.
+      </p>
+
+      <div class="grid">
+        <div class="stat">
+          <div class="stat-label">Стартовый взнос</div>
+          <div class="stat-value">$100</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Уровни системы</div>
+          <div class="stat-value">1 – 5 этаж</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Выплаты на 5-м этаже</div>
+          <div class="stat-value">CRYPTO</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Хранилище</div>
+          <div class="stat-value">D1 SQL</div>
+        </div>
+      </div>
+
+      <label for="inviteCodeInput">Код приглашения (для старта попробуйте: AXIOM-ROOT)</label>
+      <input id="inviteCodeInput" type="text" placeholder="Например: AXIOM-ROOT" />
+
+      <label for="walletInput">Криптокошелёк (для выплат на 5-м этаже, можно указать позже)</label>
+      <input id="walletInput" type="text" placeholder="USDT / BTC / ETH адрес" />
+
+      <div class="row">
+        <button onclick="checkInvite()">Проверить код</button>
+        <button class="gold" onclick="joinClub()">Активировать участие ($100)</button>
+      </div>
+
+      <div id="entryNotice" class="notice"></div>
+
+      <hr style="border: none; border-top: 1px solid rgba(148,163,184,0.15); margin: 22px 0;" />
+
+      <h2>Открыть существующий кабинет</h2>
+      <p class="muted">Введите ваш ID участника (например, AX-...) или ваш код приглашения (INV-...).</p>
+      <label for="loginIdInput">ID участника или код приглашения</label>
+      <input id="loginIdInput" type="text" placeholder="AX-XXXXX или INV-XXXXXX" />
+      <div class="row">
+        <button onclick="loadCabinetByInput()">Войти в кабинет</button>
+      </div>
+    </section>
+
+    <!-- Вкладка 2: Личный кабинет участника -->
+    <section id="view-cabinet" class="card hidden">
+      <h2>Кабинет участника</h2>
+      <div id="cabinetEmpty" class="muted">
+        Участник не загружен. Введите ID или код приглашения во вкладке «Вход / Активация».
+      </div>
+
+      <div id="cabinetData" class="hidden">
+        <div class="grid">
+          <div class="stat">
+            <div class="stat-label">ID участника</div>
+            <div class="stat-value" id="cabId">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Ваш код приглашения</div>
+            <div class="stat-value" id="cabCode">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Текущий этаж</div>
+            <div class="stat-value" id="cabLevel">1</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Приглашённых / Возврат $100</div>
+            <div class="stat-value" id="cabRefs">0 / Нет</div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top: 12px;" id="cabRuleNote"></p>
+
+        <label for="cabLevelSelect">Переход / выбор этажа (1–5)</label>
+        <select id="cabLevelSelect">
+          <option value="1">Этаж 1</option>
+          <option value="2">Этаж 2</option>
+          <option value="3">Этаж 3</option>
+          <option value="4">Этаж 4</option>
+          <option value="5">Этаж 5 (Криптовыплаты)</option>
+        </select>
+
+        <label for="cabWalletInput">Криптокошелёк для выплат (5-й этаж)</label>
+        <input id="cabWalletInput" type="text" placeholder="Введите адрес кошелька" />
+
+        <div class="row">
+          <button class="gold" onclick="saveCabinetSettings()">Сохранить в базе D1</button>
+          <button onclick="refreshCabinet()">Обновить данные</button>
+        </div>
+
+        <div id="cabinetNotice" class="notice"></div>
+
+        <h2 style="margin-top: 22px;">Ваши приглашённые</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Код</th>
+              <th>Этаж</th>
+              <th>Пригласил</th>
+            </tr>
+          </thead>
+          <tbody id="cabReferralsBody">
+            <tr><td colspan="4" class="muted">Пока нет приглашённых</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Вкладка 3: Сообщения администратору -->
+    <section id="view-support" class="card hidden">
+      <h2>Связь с администратором</h2>
+      <p class="muted">Сообщения сохраняются в таблице messages базы D1 и видны в админ-панели.</p>
+
+      <label for="msgSender">Ваш ID или контакт</label>
+      <input id="msgSender" type="text" placeholder="Например: AX-12345" />
+
+      <label for="msgTopic">Тема</label>
+      <input id="msgTopic" type="text" placeholder="Активация, возврат $100, 5-й этаж..." />
+
+      <label for="msgBody">Сообщение</label>
+      <textarea id="msgBody" rows="4" placeholder="Напишите ваш вопрос или комментарий..."></textarea>
+
+      <div class="row">
+        <button class="gold" onclick="sendSupportMessage()">Отправить сообщение</button>
+      </div>
+
+      <div id="supportNotice" class="notice"></div>
+    </section>
+
+    <!-- Вкладка 4: Админ-портал -->
+    <section id="view-admin" class="card hidden">
+      <h2>Админ-портал AXIOM SYSTEMS</h2>
+      <p class="muted">Просмотр всех веток, добавление участников и ответы на сообщения из базы D1.</p>
+
+      <label for="adminPassInput">Пароль администратора</label>
+      <input id="adminPassInput" type="password" placeholder="Введите пароль" />
+
+      <div class="row">
+        <button class="gold" onclick="loadAdminData()">Войти и загрузить данные</button>
+      </div>
+
+      <div id="adminNotice" class="notice"></div>
+
+      <div id="adminPanel" class="hidden" style="margin-top: 20px;">
+        <h2>Добавить участника напрямую</h2>
+        <div class="grid">
+          <div>
+            <label for="adminInviterId">ID пригласившего</label>
+            <input id="adminInviterId" type="text" value="AX-ROOT" />
+          </div>
+          <div>
+            <label for="adminNewLevel">Этаж (1–5)</label>
+            <select id="adminNewLevel">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <div>
+            <label for="adminNewWallet">Кошелёк (необязательно)</label>
+            <input id="adminNewWallet" type="text" placeholder="Адрес кошелька" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="gold" onclick="adminAddUser()">Создать участника</button>
+        </div>
+
+        <h2 style="margin-top: 24px;">Все участники и ветки</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Код</th>
+              <th>Пригласивший</th>
+              <th>Этаж</th>
+              <th>Пригл.</th>
+              <th>Возврат $100</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+
+        <h2 style="margin-top: 24px;">Сообщения участников</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>От кого</th>
+              <th>Тема</th>
+              <th>Текст</th>
+              <th>Ответ админа</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="adminMessagesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_BASE = "https://axiom-api.safefull10.workers.dev";
+    let currentUserId = "";
+    let currentAdminPass = "";
+
+    function showTab(tabName) {
+      ["entry", "cabinet", "support", "admin"].forEach((name) => {
+        document.getElementById("view-" + name).classList.toggle("hidden", name !== tabName);
+        document.getElementById("tab-" + name).classList.toggle("active", name === tabName);
+      });
+    }
+
+    function setNotice(elId, message, isOk) {
+      const el = document.getElementById(elId);
+      el.textContent = message;
+      el.className = "notice show " + (isOk ? "ok" : "err");
+    }
+
+    async function apiRequest(path, options = {}) {
+      const res = await fetch(API_BASE + path, {
+        headers: { "Content-Type": "application/json" },
+        ...options,
+      });
+      const data = await res.json();
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || "Ошибка запроса к серверу");
+      }
+      return data;
+    }
+
+    async function checkInvite() {
+      const code = document.getElementById("inviteCodeInput").value.trim();
+      if (!code) {
+        setNotice("entryNotice", "Введите код приглашения.", false);
+        return;
+      }
+      try {
+        const data = await apiRequest("/api/check-invite?code=" + encodeURIComponent(code));
+        setNotice(
+          "entryNotice",
+          `Код подтверждён. Пригласивший: ${data.inviter.id} (этаж ${data.inviter.level}, приглашённых: ${data.inviter.referrals_count}).`,
+          true
+        );
+      } catch (err) {
+        setNotice("entryNotice", err.message, false);
+      }
+    }
+
+    async function joinClub() {
+      const inviteCode = document.getElementById("inviteCodeInput").value.trim();
+      const wallet = document.getElementById("walletInput").value.trim();
+      if (!inviteCode) {
+        setNotice("entryNotice", "Укажите код приглашения для активации.", false);
+        return;
+      }
+      try {
+        const data = await apiRequest("/api/join", {
+          method: "POST",
+          body: JSON.stringify({ inviteCode, wallet }),
+        });
+        currentUserId = data.user.id;
+        setNotice(
+          "entryNotice",
+          `Участие активировано! Ваш ID: ${data.user.id}, ваш код приглашения: ${data.user.invite_code}.`,
+          true
+        );
+        await loadCabinetById(data.user.id);
+        showTab("cabinet");
+      } catch (err) {
+        setNotice("entryNotice", err.message, false);
+      }
+    }
+
+    async function loadCabinetByInput() {
+      const id = document.getElementById("loginIdInput").value.trim();
+      if (!id) {
+        setNotice("entryNotice", "Введите ID участника или код приглашения.", false);
+        return;
+      }
+      try {
+        await loadCabinetById(id);
+        showTab("cabinet");
+      } catch (err) {
+        setNotice("entryNotice", err.message, false);
+      }
+    }
+
+    async function refreshCabinet() {
+      if (!currentUserId) return;
+      try {
+        await loadCabinetById(currentUserId);
+        setNotice("cabinetNotice", "Данные обновлены из базы D1.", true);
+      } catch (err) {
+        setNotice("cabinetNotice", err.message, false);
+      }
+    }
+
+    async function loadCabinetById(id) {
+      const data = await apiRequest("/api/user?id=" + encodeURIComponent(id));
+      const u = data.user;
+      currentUserId = u.id;
+
+      document.getElementById("cabinetEmpty").classList.add("hidden");
+      document.getElementById("cabinetData").classList.remove("hidden");
+
+      document.getElementById("cabId").textContent = u.id;
+      document.getElementById("cabCode").textContent = u.invite_code;
+      document.getElementById("cabLevel").textContent = u.level + " этаж";
+      document.getElementById("cabRefs").textContent =
+        `${u.referrals_count} / ${u.refund_received ? "Да ($100)" : "Нет"}`;
+
+      document.getElementById("cabLevelSelect").value = String(u.level);
+      document.getElementById("cabWalletInput").value = u.wallet || "";
+
+      if (!document.getElementById("msgSender").value) {
+        document.getElementById("msgSender").value = u.id;
+      }
+
+      document.getElementById("cabRuleNote").textContent =
+        u.referrals_count === 0
+          ? "1-й приглашённый даёт допуск в системе; 2-й приглашённый активирует возврат $100 и 2-й этаж."
+          : u.referrals_count === 1
+          ? "У вас 1 приглашённый. По правилам анти-пропуска добавление 2-го приглашённого через ваш код временно ограничено."
+          : "Условие по приглашённым выполнено. На 5-м этаже выплаты идут в криптовалюте на указанный кошелёк.";
+
+      const tbody = document.getElementById("cabReferralsBody");
+      if (!data.referrals || data.referrals.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="muted">Пока нет приглашённых</td></tr>';
+      } else {
+        tbody.innerHTML = data.referrals
+          .map(
+            (r) => `<tr>
+              <td>${r.id}</td>
+              <td><span class="badge">${r.invite_code}</span></td>
+              <td>${r.level}</td>
+              <td>${r.inviter_id || "—"}</td>
+            </tr>`
+          )
+          .join("");
+      }
+    }
+
+    async function saveCabinetSettings() {
+      if (!currentUserId) return;
+      const level = Number(document.getElementById("cabLevelSelect").value);
+      const wallet = document.getElementById("cabWalletInput").value.trim();
+
+      try {
+        await apiRequest("/api/update-user", {
+          method: "POST",
+          body: JSON.stringify({ id: currentUserId, level, wallet }),
+        });
+        await loadCabinetById(currentUserId);
+        setNotice("cabinetNotice", "Настройки сохранены в базе D1.", true);
+      } catch (err) {
+        setNotice("cabinetNotice", err.message, false);
+      }
+    }
+
+    async function sendSupportMessage() {
+      const sender = document.getElementById("msgSender").value.trim();
+      const topic = document.getElementById("msgTopic").value.trim() || "Обращение";
+      const body = document.getElementById("msgBody").value.trim();
+
+      if (!sender || !body) {
+        setNotice("supportNotice", "Укажите ваш ID/контакт и текст сообщения.", false);
+        return;
+      }
+
+      try {
+        await apiRequest("/api/messages", {
+          method: "POST",
+          body: JSON.stringify({ sender, topic, body }),
+        });
+        document.getElementById("msgBody").value = "";
+        setNotice("supportNotice", "Сообщение отправлено в базу D1.", true);
+      } catch (err) {
+        setNotice("supportNotice", err.message, false);
+      }
+    }
+
+    async function loadAdminData() {
+      const password = document.getElementById("adminPassInput").value.trim();
+      if (!password) {
+        setNotice("adminNotice", "Введите пароль администратора.", false);
+        return;
+      }
+
+      try {
+        const data = await apiRequest("/api/admin/data", {
+          method: "POST",
+          body: JSON.stringify({ password }),
+        });
+        currentAdminPass = password;
+        document.getElementById("adminPanel").classList.remove("hidden");
+        setNotice("adminNotice", `Загружено участников: ${data.users.length}, сообщений: ${data.messages.length}.`, true);
+
+        document.getElementById("adminUsersBody").innerHTML = data.users
+          .map(
+            (u) => `<tr>
+              <td>${u.id}</td>
+              <td>${u.invite_code}</td>
+              <td>${u.inviter_id || "—"}</td>
+              <td>${u.level}</td>
+              <td>${u.referrals_count}</td>
+              <td>${u.refund_received ? "Да" : "Нет"}</td>
+            </tr>`
+          )
+          .join("");
+
+        document.getElementById("adminMessagesBody").innerHTML = data.messages
+          .map(
+            (m) => `<tr>
+              <td>${m.sender}</td>
+              <td>${m.topic}</td>
+              <td>${m.body}</td>
+              <td><input id="reply-${m.id}" type="text" value="${(m.reply || "").replace(/"/g, "&quot;")}" placeholder="Ответ..." /></td>
+              <td><button onclick="saveAdminReply(${m.id})">Сохранить</button></td>
+            </tr>`
+          )
+          .join("");
+      } catch (err) {
+        setNotice("adminNotice", err.message, false);
+      }
+    }
+
+    async function adminAddUser() {
+      const inviterId = document.getElementById("adminInviterId").value.trim() || "AX-ROOT";
+      const level = Number(document.getElementById("adminNewLevel").value);
+      const wallet = document.getElementById("adminNewWallet").value.trim();
+
+      try {
+        const data = await apiRequest("/api/admin/add-user", {
+          method: "POST",
+          body: JSON.stringify({
+            password: currentAdminPass,
+            inviterId,
+            level,
+            wallet,
+          }),
+        });
+        setNotice("adminNotice", `Добавлен участник ${data.user.id} (код: ${data.user.invite_code}).`, true);
+        await loadAdminData();
+      } catch (err) {
+        setNotice("adminNotice", err.message, false);
+      }
+    }
+
+    async function saveAdminReply(id) {
+      const reply = document.getElementById("reply-" + id).value.trim();
+      try {
+        await apiRequest("/api/admin/message", {
+          method: "POST",
+          body: JSON.stringify({
+            password: currentAdminPass,
+            id,
+            reply,
+          }),
+        });
+        setNotice("adminNotice", "Ответ сохранён в базе D1.", true);
+      } catch (err) {
+        setNotice("adminNotice", err.message, false);
+      }
+    }
+  </script>
+</body>
+</html>
